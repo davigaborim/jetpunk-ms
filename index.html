@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>Quiz — Municípios do MS</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+
+<div id="sidebar">
+
+    <div id="logo">
+        Quiz Geográfico
+    </div>
+
+    <h1>
+        Mato Grosso<br>
+        do <span>Sul</span>
+    </h1>
+
+    <div id="subtitle">
+        79 municípios · JetPunk Style
+    </div>
+
+    <div id="stats-row">
+
+        <div class="stat-card">
+            <div class="stat-num" id="n-acertos">0</div>
+            <div class="stat-label">Acertos</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-num" id="n-restantes">79</div>
+            <div class="stat-label">Faltam</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-num" id="pct">0%</div>
+            <div class="stat-label">Total</div>
+        </div>
+
+    </div>
+
+    <div id="progress-wrap">
+
+        <div id="progress-bar-bg">
+            <div id="progress-bar"></div>
+        </div>
+
+    </div>
+
+    <input
+        id="cidade-input"
+        type="text"
+        placeholder="Digite o nome..."
+        autocomplete="off"
+    >
+
+    <div id="feedback"></div>
+
+    <button class="btn" id="btn-desistir">
+        Desistir
+    </button>
+
+    <button class="btn" id="btn-reset">
+        ↺ Reiniciar
+    </button>
+
+    <div id="lista"></div>
+
+</div>
+
+<div id="map-area">
+
+    <svg id="ms-svg"></svg>
+
+    <div id="tooltip"></div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
