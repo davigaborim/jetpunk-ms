@@ -317,22 +317,24 @@ function render(){
         .attr("class", "mun")
         .attr("data-nome", d=>norm(d.municipio.nome));
 
-    // no desktop o hover basta; no toque não existe hover,
-    // então um toque no município revela o nome por 2s
-    paths
-        .on("mouseover", function(event, d){
-            if(event.pointerType !== "touch"){
+    // No celular não existe hover, então o nome sai no toque e
+    // some sozinho depois de 2s. Onde há mouse, o hover manda e
+    // o clique não precisa de temporizador.
+    const semHover = window.matchMedia("(hover: none)").matches;
+
+    paths.on("click", function(event, d){
+        revelarNome(event, d.municipio, semHover);
+    });
+
+    if(!semHover){
+
+        paths
+            .on("mouseover", function(event, d){
                 revelarNome(event, d.municipio);
-            }
-        })
-        .on("mouseout", function(event){
-            if(event.pointerType !== "touch"){
-                hideTooltip();
-            }
-        })
-        .on("click", function(event, d){
-            revelarNome(event, d.municipio, true);
-        });
+            })
+            .on("mouseout", hideTooltip);
+
+    }
 
     // ======================================
     // PINOS DAS SEDES
