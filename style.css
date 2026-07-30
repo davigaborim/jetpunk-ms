@@ -27,11 +27,13 @@ html,body{
     background:var(--bg);
     color:var(--text);
     font-family:'Syne',sans-serif;
+    -webkit-text-size-adjust:100%;
 }
 
 body{
     display:grid;
     grid-template-columns:320px 1fr;
+    height:100dvh;
 }
 
 #sidebar{
@@ -39,6 +41,7 @@ body{
     border-right:1px solid var(--border);
     padding:24px 20px;
     overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
 }
 
 #logo{
@@ -119,7 +122,8 @@ h1 span{
     background:var(--bg);
     color:var(--text);
     outline:none;
-    font-size:14px;
+    /* 16px evita o zoom automático do iOS ao focar o campo */
+    font-size:16px;
 }
 
 #cidade-input:focus{
@@ -136,16 +140,25 @@ h1 span{
     color:var(--accent);
 }
 
+#botoes{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
 .btn{
     width:100%;
+    min-height:44px;
     padding:11px;
     border-radius:10px;
     border:1px solid;
     background:transparent;
     cursor:pointer;
-    margin-bottom:8px;
     color:var(--text);
     font-weight:600;
+    font-size:14px;
+    font-family:inherit;
+    touch-action:manipulation;
 }
 
 #btn-desistir{
@@ -175,18 +188,35 @@ h1 span{
 #map-area{
     position:relative;
     background:var(--map-bg);
+    overflow:hidden;
+    /* o pan/zoom é do d3; sem isso o navegador rouba o gesto */
+    touch-action:none;
 }
 
 svg{
     width:100%;
     height:100%;
+    display:block;
+}
+
+#zoom-hint{
+    position:absolute;
+    left:12px;
+    bottom:10px;
+    font-family:'DM Mono',monospace;
+    font-size:10px;
+    color:var(--muted);
+    pointer-events:none;
+    user-select:none;
 }
 
 .mun{
     fill:var(--map-fill);
     stroke:var(--map-stroke);
     stroke-width:.5;
-    transition:.25s;
+    transition:fill .25s, stroke .25s;
+    /* mantém o traço fino mesmo com o mapa ampliado */
+    vector-effect:non-scaling-stroke;
 }
 
 .mun.acerto{
@@ -200,17 +230,122 @@ svg{
     stroke:#ef4444;
 }
 
+/* pino da sede do município (raio vem do atributo r, via JS) */
 .city-dot{
-    fill:#facc15;
-    stroke:#000;
-    stroke-width:1;
-    r:0;
-    transition:.25s;
+    fill:#8b93a7;
+    stroke:#0b0e15;
+    stroke-width:.8;
+    opacity:.75;
+    transition:fill .25s, opacity .25s, r .25s;
     pointer-events:none;
 }
 
 .city-dot.show{
-    r:4;
+    fill:#facc15;
+    stroke:#000;
+    stroke-width:1;
+    opacity:1;
+}
+
+/* ======================================
+   MOBILE / TELAS ESTREITAS
+   Mapa em cima, painel embaixo rolando.
+   Usa dvh pra não brigar com a barra do navegador.
+   ====================================== */
+
+@media (max-width:860px){
+
+    body{
+        grid-template-columns:1fr;
+        grid-template-rows:44dvh minmax(0,1fr);
+    }
+
+    #map-area{
+        order:1;
+    }
+
+    #sidebar{
+        order:2;
+        border-right:none;
+        border-top:1px solid var(--border);
+        padding:14px 16px calc(20px + env(safe-area-inset-bottom));
+    }
+
+    #logo{
+        display:none;
+    }
+
+    h1{
+        font-size:17px;
+        margin-bottom:2px;
+    }
+
+    h1 br{
+        display:none;
+    }
+
+    #subtitle{
+        font-size:11px;
+        margin-bottom:14px;
+    }
+
+    #stats-row{
+        gap:6px;
+        margin-bottom:14px;
+    }
+
+    .stat-card{
+        padding:8px 6px;
+    }
+
+    .stat-num{
+        font-size:18px;
+    }
+
+    #progress-wrap{
+        margin-bottom:14px;
+    }
+
+    #feedback{
+        margin:8px 0;
+    }
+
+    /* dois botões lado a lado economizam altura */
+    #botoes{
+        flex-direction:row;
+    }
+
+    #zoom-hint{
+        display:none;
+    }
+
+}
+
+/* celular deitado: o mapa fica ao lado, como no desktop */
+@media (max-width:860px) and (orientation:landscape){
+
+    body{
+        grid-template-columns:minmax(0,1fr) 260px;
+        grid-template-rows:100dvh;
+    }
+
+    #sidebar{
+        border-top:none;
+        border-left:1px solid var(--border);
+    }
+
+}
+
+@media (max-width:380px){
+
+    #stats-row{
+        grid-template-columns:1fr 1fr;
+    }
+
+    #stats-row .stat-card:last-child{
+        grid-column:1 / -1;
+    }
+
 }
 
 #tooltip{

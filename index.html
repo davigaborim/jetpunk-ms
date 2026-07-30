@@ -6,8 +6,10 @@
 
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
+
+    <meta name="theme-color" content="#0f1117" />
 
     <title>Quiz — Municípios do MS</title>
 
@@ -73,13 +75,17 @@
 
     <div id="feedback"></div>
 
-    <button class="btn" id="btn-desistir">
-        Desistir
-    </button>
+    <div id="botoes">
 
-    <button class="btn" id="btn-reset">
-        ↺ Reiniciar
-    </button>
+        <button class="btn" id="btn-desistir">
+            Desistir
+        </button>
+
+        <button class="btn" id="btn-reset">
+            ↺ Reiniciar
+        </button>
+
+    </div>
 
     <div id="lista"></div>
 
@@ -88,6 +94,10 @@
 <div id="map-area">
 
     <svg id="ms-svg"></svg>
+
+    <div id="zoom-hint">
+        role/pinça para ampliar · duplo clique reseta
+    </div>
 
     <div id="tooltip"></div>
 
